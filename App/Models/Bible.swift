@@ -26,6 +26,11 @@ struct Book: Codable, Identifiable {
     let hasAramaic: Bool
     let chapters: [Chapter]
 
+    /// True when only some verses have Aramaic yet (the book is still being typed up).
+    var aramaicIsPartial: Bool {
+        hasAramaic && chapters.contains { $0.verses.contains { $0.aramaic == nil } }
+    }
+
     func chapter(_ number: Int) -> Chapter? {
         chapters.first { $0.number == number }
     }

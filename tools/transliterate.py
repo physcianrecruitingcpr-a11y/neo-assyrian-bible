@@ -32,11 +32,11 @@ ZLAMA_LONG = {"ܹ"}                          # zlama qashya: ē
 HBASA = {"ܺ", "ܻ", "ܼ"}           # dot below: ī after yudh, u after waw
 ESASA = {"ܽ", "ܾ", "ܿ"}           # dot above (rwakha on waw): o
 QUSHSHAYA = "݁"
-RUKKAKHA = "݂"
+RUKKAKHA = {"\u0742", "\u0323"}  # rukkakha; the Urmia print uses a plain dot below
 SILENT_MARKS = {"݇", "݈", "̱", "̲", "̄"}   # talqana / linea occultans
 MAJLESANA = {"̰", "̃", "͠"}       # tilde: borrowed sounds j, ch, zh
 SYAME = "̈"                                 # plural dots: silent
-IGNORED = {SYAME, "ܑ", "݀", "݃", "݄", "݅", "݆", "݉", "݊", "̣", "̇"}
+IGNORED = {SYAME, "ܑ", "݀", "݃", "݄", "݅", "݆", "݉", "݊", "̇"}
 
 # consonant -> (scholarly, simple)
 CONS = {
@@ -84,6 +84,20 @@ class Cluster:
         return None
 
     @property
+    def second_vowel(self) -> str | None:
+        """A vowel on a mater letter besides its own, as in ܡܝܼܵܐ (mīyā)."""
+        m = self.marks
+        if m & ZQAPHA:
+            return "ā"
+        if m & PTHAHA:
+            return "a"
+        if m & ZLAMA_LONG:
+            return "ē"
+        if m & ZLAMA_SHORT:
+            return "e"
+        return None
+
+    @property
     def is_mater(self) -> bool:
         """waw/yudh that only spell a vowel (u, o, ī)."""
         return self.base in (WAW, YUDH) and self.vowel in ("u", "o", "ī")
@@ -107,7 +121,7 @@ def _clusters(word: str) -> list[Cluster]:
 def _consonant(c: Cluster, style: int) -> str:
     if c.marks & MAJLESANA and c.base in BORROWED:
         return BORROWED[c.base][style]
-    if RUKKAKHA in c.marks and c.base in SOFT:
+    if c.marks & RUKKAKHA and c.base in SOFT:
         return SOFT[c.base][style]
     return CONS[c.base][style]
 
@@ -131,6 +145,10 @@ def transliterate_word(word: str, style: str = "simple") -> tuple[str, bool]:
             # ܘܼ / ܘܿ / ܝܼ : the letter is a vowel, except word-initial ܝܼ after nothing = "ī"
             out.append(VOWELS[v][s])
             prev_vowel = v
+            second = c.second_vowel
+            if second:  # ܝܼܵ = ī + yā
+                out.append(CONS[c.base][s] + VOWELS[second][s])
+                prev_vowel = second
             continue
         if c.base == ALAPH and v is None:
             # vowel carrier with nothing on it: silent (e.g. final -ā spelled ܵܐ)

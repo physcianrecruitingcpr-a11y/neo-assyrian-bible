@@ -12,7 +12,7 @@ and writes English letters in two styles.
 | ܝܼ | khwasa | ee | ī |
 | ܘܼ | rwasa | oo | ū |
 | ܘܿ | rwakha | o | o |
-| ◌݂ | rukkakha (softening) | ܒ→w, ܟ→kh, ܓ→gh, ܦ→f | ḇ→w, ḵ, ġ, f |
+| ◌݂ or ◌̣ | rukkakha (softening; the Urmia print uses a dot below) | ܒ→w, ܟ→kh, ܓ→gh, ܦ→f | ḇ→w, ḵ, ġ, f |
 | ◌̰ | majlesana (borrowed sounds) | ܓ→j, ܟ→ch, ܙ→zh | ǧ, č, ž |
 | ◌݇ | talqana (silent letter) | skipped | skipped |
 | ◌̈ | syame (plural dots) | silent | silent |

@@ -12,6 +12,10 @@ CASES = [
     ("ܒܹܝܬ݂ܵܐ", "beta", "bētā"),               # house
     ("ܝܼܫܘܿܥ", "eesho", "īšoʿ"),               # Jesus
     ("ܟ̈ܬ݂ܵܒ݂ܹܐ", "ktawe", "ktāwē"),            # books (plural dots are silent)
+    ("ܟܬܵܒ̣ܵܐ", "ktawa", "ktāwā"),              # Urmia print: dot below = rukkakha
+    ("ܐܲܒ̣ܪܵܗܵܡ", "awraham", "awrāhām"),       # Abraham
+    ("ܗ݇ܘܵܐ", "wa", "wā"),                      # silent h (talqana)
+    ("ܡ̈ܝܼܵܐ", "meeya", "mīyā"),               # water
 ]
 
 

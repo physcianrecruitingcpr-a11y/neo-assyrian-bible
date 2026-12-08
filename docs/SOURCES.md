@@ -1,28 +1,33 @@
 # Text sources and licences
 
+Every text in the app is public domain or openly licensed, so no permission is needed and the
+app can be shared and changed freely.
+
 | Text | Language | Covers | Licence |
 | --- | --- | --- | --- |
-| [Aramaic Bible Translation, Inc. (2014), eBible.org `aii`](https://ebible.org/aii/copyright.htm) | Assyrian Neo-Aramaic | New Testament, Psalms | CC BY-NC-ND 4.0 |
-| [World English Bible, eBible.org `engwebp`](https://ebible.org/details.php?id=engwebp) | English | Whole Bible | Public domain |
-| Peshitta (placeholder in sample data only) | Classical Syriac | Whole Bible | Ancient text, public domain |
+| Urmia Bible (American mission press, Urmia 1852; London edition 1893) | Assyrian Neo-Aramaic, vowel-pointed | Whole Bible | Public domain |
+| [assyrian-bible-api](https://github.com/abrahameishow/assyrian-bible-api): digital text of the 1893 edition, typed from the [Archive.org scans](https://archive.org/details/syriacbible00lond) | | Books typed up so far (see below) | MIT |
+| [World English Bible](https://worldenglish.bible), via [TehShrike/world-english-bible](https://github.com/TehShrike/world-english-bible) | English | Whole Bible | Public domain |
 
-## What CC BY-NC-ND means for this app
+## How much Aramaic is in the app
 
-* **BY:** credit Aramaic Bible Translation, Inc. The app's “Text sources and licences” screen does this.
-* **NC:** no commercial use. The app must be free, with no ads or paid features tied to the text.
-* **ND:** no changes to the text. `build_bible.py` copies it exactly; the pronunciation guide is kept
-  in separate fields and shown as a separate line.
+Volunteers are still typing up the 1893 Bible. At the last import (December 2026):
 
-Whether a generated pronunciation guide counts as an adaptation under ND is not settled. Asking
-Aramaic Bible Translation, Inc. for written permission is the safe path.
+| Complete | Partial | Not yet |
+| --- | --- | --- |
+| Genesis, Exodus, Ruth, Jonah, Malachi, Philemon, Jude | Psalms (73 verses), Matthew (273 of 1,071 verses) | all other books |
 
-## Not usable without permission
+Books without Aramaic show English only. Re-run `tools/import_urmia.py` to pick up new books.
+Helping the transcription project is the fastest way to fill the gaps.
 
-Aramaic Bible Translation's 2025 complete, vowel-pointed Bible (on Bible.com as version 1080,
-“ABTAB”) is marked © 2025 with no open licence. It needs the publisher's written permission.
+## About the Urmia text
 
-## Classical Syriac vs modern Assyrian
+It is the first Bible in modern spoken Assyrian (Surith), in the 19th-century Urmia dialect.
+Today's readers understand it, though some spelling and wording is dated. It is not the
+Peshitta: the Peshitta is Classical Syriac, the ancient church language.
 
-The Peshitta is Classical Syriac, the ancient church language. Modern Assyrian (Surith, Sureth,
-Assyrian Neo-Aramaic) is the spoken language that grew from Aramaic. The two share the script
-but differ in grammar, vocabulary and pronunciation.
+## Texts that need permission (not used)
+
+* Aramaic Bible Translation, Inc.: New Testament + Psalms (2014, CC BY-NC-ND: non-commercial,
+  no changes) and the complete 2025 Bible (all rights reserved).
+* Assyrian Modern Version (Bible Society in Lebanon, 1997).

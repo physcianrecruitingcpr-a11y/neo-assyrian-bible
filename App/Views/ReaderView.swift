@@ -20,8 +20,9 @@ struct ReaderView: View {
                                  showPronunciation: $showPronunciation,
                                  showEnglish: $showEnglish)
                         .padding(.bottom, 8)
-                    if !book.hasAramaic {
-                        Label("Aramaic not yet available for this book", systemImage: "info.circle")
+                    if !book.hasAramaic || chapter.verses.contains(where: { $0.aramaic == nil }) {
+                        Label(book.hasAramaic ? "Some verses here don’t have Aramaic yet" : "Aramaic not yet available for this book",
+                              systemImage: "info.circle")
                             .font(.footnote)
                             .foregroundStyle(.secondary)
                             .padding(.vertical, 8)

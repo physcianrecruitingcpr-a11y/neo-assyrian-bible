@@ -32,9 +32,7 @@ struct BooksView: View {
                     }
                 }
             } footer: {
-                if testament == .oldTestament {
-                    Text("Only Psalms has a Neo-Aramaic text today. Other books show English with “Aramaic not yet available”.")
-                }
+                Text("The Aramaic is the 1893 Urmia Bible, which volunteers are still typing up. Books marked “English only for now” get their Aramaic in a later update.")
             }
         }
         .searchable(text: $query, prompt: "Search books")
@@ -54,11 +52,17 @@ struct BooksView: View {
 private struct BookRow: View {
     let book: Book
 
+    private var subtitle: String {
+        if !book.hasAramaic { return "English only for now" }
+        if book.aramaicIsPartial { return "\(book.chapters.count) chapters · Aramaic in progress" }
+        return "\(book.chapters.count) chapters"
+    }
+
     var body: some View {
         HStack(alignment: .center, spacing: 12) {
             VStack(alignment: .leading, spacing: 2) {
                 Text(book.nameEnglish).font(.body.weight(.medium))
-                Text(book.hasAramaic ? "\(book.chapters.count) chapters" : "English only for now")
+                Text(subtitle)
                     .font(.footnote)
                     .foregroundStyle(.secondary)
             }
