@@ -14,11 +14,17 @@ Everything in it is free to use and share: the app code is MIT, the Aramaic is t
 > Jude, and part of Psalms and Matthew, as far as the 1893 text has been typed up. All 66 books
 > are there in English. See [docs/SOURCES.md](docs/SOURCES.md).
 
-## Open in Xcode
+## Run it on your Mac (no coding needed)
 
-1. Install [XcodeGen](https://github.com/yonaskolb/XcodeGen): `brew install xcodegen`
-2. Run `xcodegen` in this folder. It creates `NeoAssyrianBible.xcodeproj`.
-3. Open the project and run it on an iPhone simulator (iOS 17 or later).
+1. On this GitHub page, click the green **Code** button, then **Download ZIP**.
+2. Open your **Downloads** folder and double-click the ZIP to unzip it.
+3. In the unzipped folder, double-click **NeoAssyrianBible.xcodeproj** (the blue icon).
+   Xcode 16 or newer opens it.
+4. At the top of the Xcode window, pick an iPhone simulator (for example "iPhone 16").
+5. Press the **▶ Play** button (or ⌘R). The app opens in a simulated iPhone.
+
+To put it on your own iPhone, plug it in, choose it in step 4, and in Xcode go to the
+**NeoAssyrianBible** target → **Signing & Capabilities** → choose your Apple ID as the **Team**.
 
 The app bundles the Noto Sans Syriac Eastern font (SIL Open Font License, see
 `docs/licenses/`) so the Aramaic looks the same on every device.

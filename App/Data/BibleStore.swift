@@ -13,14 +13,18 @@ final class BibleStore {
     }
 
     convenience init(bundle: Bundle = .main, resource: String = "bible") {
+        self.init(books: BibleStore.loadBooks(bundle: bundle, resource: resource))
+    }
+
+    static func loadBooks(bundle: Bundle, resource: String) -> [Book] {
         do {
             guard let url = bundle.url(forResource: resource, withExtension: "json") else {
                 throw CocoaError(.fileNoSuchFile)
             }
-            self.init(books: try Self.decode(Data(contentsOf: url)).books)
+            return try decode(Data(contentsOf: url)).books
         } catch {
             assertionFailure("Could not load \(resource).json: \(error)")
-            self.init(books: [])
+            return []
         }
     }
 
