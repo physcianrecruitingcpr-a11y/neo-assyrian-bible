@@ -1,0 +1,84 @@
+name: Build, test and screenshots
+
+on:
+  push:
+    branches: [main, "ci/**"]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Pick the newest Xcode
+        run: |
+          XCODE=$(ls -d /Applications/Xcode_*.app | sort -V | tail -1)
+          sudo xcode-select -s "$XCODE"
+          xcodebuild -version
+
+      - name: Pick a 6.9-inch iPhone simulator
+        id: sim
+        run: |
+          UDID=$(xcrun simctl list devices available -j | python3 -c '
+          import json, sys
+          devs = [d for r, ds in json.load(sys.stdin)["devices"].items() if "iOS" in r for d in ds]
+          for name in ("iPhone 16 Pro Max", "iPhone 17 Pro Max", "iPhone 15 Pro Max"):
+              m = [d for d in devs if d["name"] == name]
+              if m:
+                  print(m[-1]["udid"]); break
+          ')
+          echo "udid=$UDID" >> "$GITHUB_OUTPUT"
+          xcrun simctl list devices | grep "$UDID"
+
+      - name: Build
+        run: |
+          set -o pipefail
+          xcodebuild -project NeoAssyrianBible.xcodeproj -scheme NeoAssyrianBible \
+            -destination "id=${{ steps.sim.outputs.udid }}" -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO build 2>&1 | tee build.log | grep -E "error:|warning:|BUILD" || true
+          grep -q "BUILD SUCCEEDED" build.log
+
+      - name: Test
+        run: |
+          set -o pipefail
+          xcodebuild -project NeoAssyrianBible.xcodeproj -scheme NeoAssyrianBible \
+            -destination "id=${{ steps.sim.outputs.udid }}" -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO test 2>&1 | tee test.log | grep -E "error:|Test Case|TEST" || true
+          grep -q "TEST SUCCEEDED" test.log
+
+      - name: Screenshots
+        run: |
+          SIM=${{ steps.sim.outputs.udid }}
+          APP=build/Build/Products/Debug-iphonesimulator/NeoAssyrianBible.app
+          BID=org.neoassyrianbible.app
+          xcrun simctl boot "$SIM" || true
+          xcrun simctl bootstatus "$SIM" -b
+          xcrun simctl status_bar "$SIM" override --time 9:41 --dataNetwork wifi --wifiBars 3 \
+            --cellularMode active --cellularBars 4 --batteryState charged --batteryLevel 100
+          xcrun simctl install "$SIM" "$APP"
+          mkdir -p screenshots
+          shot() {
+            xcrun simctl terminate "$SIM" $BID 2>/dev/null || true
+            xcrun simctl launch "$SIM" $BID -screenshotRoute "$2" -screenshotTestament "$3"
+            sleep 6
+            xcrun simctl io "$SIM" screenshot "screenshots/$1.png"
+          }
+          shot 1-books books OT
+          shot 2-genesis GEN OT
+          shot 3-genesis-1 GEN.1 OT
+          shot 4-settings settings OT
+          sips -g pixelWidth -g pixelHeight screenshots/*.png
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: app-store-screenshots
+          path: screenshots/
+
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: logs
+          path: "*.log"

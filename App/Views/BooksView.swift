@@ -2,7 +2,7 @@ import SwiftUI
 
 struct BooksView: View {
     @Environment(BibleStore.self) private var store
-    @State private var testament: Testament = .newTestament
+    @State private var testament: Testament = ScreenshotSetup.initialTestament
     @State private var query = ""
 
     private var books: [Book] {
