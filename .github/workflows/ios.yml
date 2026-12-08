@@ -5,6 +5,9 @@ on:
     branches: [main, "ci/**"]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: macos-15
@@ -70,6 +73,19 @@ jobs:
           shot 3-genesis-1 GEN.1 OT
           shot 4-settings settings OT
           sips -g pixelWidth -g pixelHeight screenshots/*.png
+
+      - name: Save screenshots to the "screenshots" branch
+        run: |
+          cp -R screenshots /tmp/shots
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan screenshots-tmp
+          git rm -rq --cached .
+          git clean -fdq -e build
+          cp /tmp/shots/*.png .
+          git add *.png
+          git commit -qm "App Store screenshots from ${GITHUB_SHA::7}"
+          git push -f origin HEAD:screenshots
 
       - uses: actions/upload-artifact@v4
         if: always()
