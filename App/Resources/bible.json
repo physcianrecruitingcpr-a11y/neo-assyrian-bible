@@ -1,0 +1,70 @@
+{
+ "note": "SAMPLE DATA ONLY. The Aramaic here is Classical Syriac (Peshitta, public domain) as a placeholder. Run tools/build_bible.py to build the real file.",
+ "books": [
+  {
+   "id": "GEN",
+   "order": 1,
+   "testament": "OT",
+   "nameEnglish": "Genesis",
+   "nameSyriac": null,
+   "nameRoman": null,
+   "hasAramaic": false,
+   "chapters": [
+    {
+     "number": 1,
+     "verses": [
+      {
+       "number": 1,
+       "english": "In the beginning, God created the heavens and the earth."
+      },
+      {
+       "number": 2,
+       "english": "The earth was formless and empty. Darkness was on the surface of the deep and God’s Spirit was hovering over the surface of the waters."
+      },
+      {
+       "number": 3,
+       "english": "God said, “Let there be light,” and there was light."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "JHN",
+   "order": 43,
+   "testament": "NT",
+   "nameEnglish": "John",
+   "nameSyriac": "ܝܘܚܢܢ",
+   "nameRoman": "Yokhanan",
+   "hasAramaic": true,
+   "chapters": [
+    {
+     "number": 1,
+     "verses": [
+      {
+       "number": 1,
+       "english": "In the beginning was the Word, and the Word was with God, and the Word was God.",
+       "aramaic": "ܒܪܫܝܬ ܐܝܬܘܗܝ ܗܘܐ ܡܠܬܐ ܘܗܘ ܡܠܬܐ ܐܝܬܘܗܝ ܗܘܐ ܠܘܬ ܐܠܗܐ ܘܐܠܗܐ ܐܝܬܘܗܝ ܗܘܐ ܗܘ ܡܠܬܐ",
+       "pronunciation": "brēšīt ītawhī hwā miltā, w-hū miltā ītawhī hwā lwāt alāhā, w-alāhā ītawhī hwā hū miltā",
+       "pronunciationSimple": "breesheet eetawhee hwa milta, w-hoo milta eetawhee hwa lwat alaha, w-alaha eetawhee hwa hoo milta"
+      },
+      {
+       "number": 2,
+       "english": "The same was in the beginning with God.",
+       "aramaic": "ܗܢܐ ܐܝܬܘܗܝ ܗܘܐ ܒܪܫܝܬ ܠܘܬ ܐܠܗܐ",
+       "pronunciation": "hānā ītawhī hwā brēšīt lwāt alāhā",
+       "pronunciationSimple": "hana eetawhee hwa breesheet lwat alaha"
+      },
+      {
+       "number": 3,
+       "english": "All things were made through him. Without him, nothing was made that has been made.",
+       "aramaic": "ܟܠ ܒܐܝܕܗ ܗܘܐ ܘܒܠܥܕܘܗܝ ܐܦܠܐ ܚܕܐ ܗܘܬ ܡܕܡ ܕܗܘܐ",
+       "pronunciation": "kul b-īdeh hwā, w-belʿādaw āpellā ḥdā hwāt meddem d-hwā",
+       "pronunciationSimple": "kul b-eedeh hwa, w-bela-daw apella khda hwat meddem d-hwa"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
