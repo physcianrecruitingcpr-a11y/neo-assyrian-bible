@@ -60,11 +60,8 @@ jobs:
             -configuration Release -destination 'generic/platform=iOS' \
             -archivePath build/NeoAssyrianBible.xcarchive \
             DEVELOPMENT_TEAM="$TEAM_ID" CODE_SIGN_STYLE=Automatic \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
             CURRENT_PROJECT_VERSION=${{ github.run_number }} \
-            -allowProvisioningUpdates \
-            -authenticationKeyPath "$KEY_PATH" \
-            -authenticationKeyID "$ASC_KEY_ID" \
-            -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
             archive 2>&1 | tee archive.log | grep -E "error:|ARCHIVE" || true
           if ! grep -q "ARCHIVE SUCCEEDED" archive.log; then
             grep -E "error:|Error|No profiles|No Account|provisioning" archive.log | sort -u | head -15 | while IFS= read -r l; do echo "::error::$l"; done
@@ -90,7 +87,7 @@ jobs:
             -allowProvisioningUpdates \
             -authenticationKeyPath "$KEY_PATH" \
             -authenticationKeyID "$ASC_KEY_ID" \
-            -authenticationKeyIssuerID "$ASC_ISSUER_ID" 2>&1 | tee upload.log | tail -30
+            -authenticationKeyIssuerID "$ASC_ISSUER_ID" 2>&1 | tee upload.log | grep -iE "error|EXPORT|Upload|uploaded" || true
           if ! grep -qiE "EXPORT SUCCEEDED|Upload succeeded" upload.log; then
             grep -iE "error|fail" upload.log | sort -u | head -15 | while IFS= read -r l; do echo "::error::$l"; done
             exit 1
