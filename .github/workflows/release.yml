@@ -24,6 +24,7 @@ jobs:
           XCODE=$(ls -d /Applications/Xcode_*.app | sort -V | tail -1)
           sudo xcode-select -s "$XCODE"
           xcodebuild -version
+          echo "::notice::$(xcodebuild -version | head -1)"
 
       - name: Check secrets
         env:
@@ -55,7 +56,10 @@ jobs:
             -authenticationKeyID "$ASC_KEY_ID" \
             -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
             archive 2>&1 | tee archive.log | grep -E "error:|ARCHIVE" || true
-          grep -q "ARCHIVE SUCCEEDED" archive.log
+          if ! grep -q "ARCHIVE SUCCEEDED" archive.log; then
+            grep -E "error:|Error|No profiles|No Account|provisioning" archive.log | sort -u | head -15 | while IFS= read -r l; do echo "::error::$l"; done
+            exit 1
+          fi
 
       - name: Upload
         run: |
@@ -77,7 +81,10 @@ jobs:
             -authenticationKeyPath "$KEY_PATH" \
             -authenticationKeyID "$ASC_KEY_ID" \
             -authenticationKeyIssuerID "$ASC_ISSUER_ID" 2>&1 | tee upload.log | tail -30
-          grep -qiE "EXPORT SUCCEEDED|Upload succeeded" upload.log
+          if ! grep -qiE "EXPORT SUCCEEDED|Upload succeeded" upload.log; then
+            grep -iE "error|fail" upload.log | sort -u | head -15 | while IFS= read -r l; do echo "::error::$l"; done
+            exit 1
+          fi
           echo "Uploaded build ${{ github.run_number }}. It appears in App Store Connect in 5-30 minutes."
 
       - name: Remove the key
