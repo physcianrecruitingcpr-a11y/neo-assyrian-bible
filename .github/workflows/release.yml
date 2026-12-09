@@ -3,10 +3,14 @@ name: Upload to App Store Connect
 # Run by hand: Actions tab -> "Upload to App Store Connect" -> Run workflow.
 on:
   workflow_dispatch:
+    inputs:
+      runner:
+        description: "GitHub Mac runner label"
+        default: "macos-15-intel"
 
 jobs:
   upload:
-    runs-on: macos-15
+    runs-on: ${{ inputs.runner || 'macos-15-intel' }}
     timeout-minutes: 60
     env:
       ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
