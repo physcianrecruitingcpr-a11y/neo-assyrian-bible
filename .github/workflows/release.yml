@@ -26,11 +26,15 @@ jobs:
           xcodebuild -version
 
       - name: Check secrets
+        env:
+          HAS_P8: ${{ secrets.ASC_KEY_P8 != '' }}
         run: |
-          for v in ASC_KEY_ID ASC_ISSUER_ID TEAM_ID; do
-            [ -n "${!v}" ] || { echo "Missing secret for $v"; exit 1; }
-          done
-          [ -n "${{ secrets.ASC_KEY_P8 }}" ] || { echo "Missing secret ASC_KEY_P8"; exit 1; }
+          missing=""
+          [ -n "$TEAM_ID" ] || missing="$missing APPLE_TEAM_ID"
+          [ -n "$ASC_ISSUER_ID" ] || missing="$missing ASC_ISSUER_ID"
+          [ -n "$ASC_KEY_ID" ] || missing="$missing ASC_KEY_ID"
+          [ "$HAS_P8" = "true" ] || missing="$missing ASC_KEY_P8"
+          if [ -n "$missing" ]; then echo "::error::Missing repository secrets:$missing"; exit 1; fi
 
       - name: Save the API key
         run: |
