@@ -38,9 +38,19 @@ jobs:
           if [ -n "$missing" ]; then echo "::error::Missing repository secrets:$missing"; exit 1; fi
 
       - name: Save the API key
+        env:
+          RAW_KEY: ${{ secrets.ASC_KEY_P8 }}
         run: |
           mkdir -p ~/private_keys
-          printf '%s\n' "${{ secrets.ASC_KEY_P8 }}" > ~/private_keys/AuthKey_${ASC_KEY_ID}.p8
+          F=~/private_keys/AuthKey_${ASC_KEY_ID}.p8
+          # Rebuild a clean PEM file whatever line breaks or spaces the paste had.
+          BODY=$(printf '%s' "$RAW_KEY" | sed -e 's/-----[A-Z ]*-----//g' | tr -cd 'A-Za-z0-9+/=')
+          { echo "-----BEGIN PRIVATE KEY-----"; echo "$BODY" | fold -w 64; echo "-----END PRIVATE KEY-----"; } > "$F"
+          echo "::notice::Key body length ${#BODY} characters (a normal Apple key is about 184)"
+          if ! openssl pkey -in "$F" -noout 2>/dev/null; then
+            echo "::error::ASC_KEY_P8 is not a valid private key. Paste the whole contents of the AuthKey .p8 file, including the BEGIN and END lines."
+            exit 1
+          fi
           echo "KEY_PATH=$HOME/private_keys/AuthKey_${ASC_KEY_ID}.p8" >> "$GITHUB_ENV"
 
       - name: Archive
