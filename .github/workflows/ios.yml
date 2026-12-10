@@ -78,6 +78,23 @@ jobs:
           shot 4-settings settings OT
           sips -g pixelWidth -g pixelHeight screenshots/*.png
 
+      - name: Demo video
+        run: |
+          SIM=${{ steps.sim.outputs.udid }}
+          BID=org.neoassyrianbible.app
+          xcrun simctl terminate "$SIM" $BID 2>/dev/null || true
+          xcrun simctl ui "$SIM" appearance light || true
+          sleep 2
+          xcrun simctl io "$SIM" recordVideo --codec=h264 --force screenshots/demo.mp4 &
+          REC=$!
+          sleep 3
+          xcrun simctl launch "$SIM" $BID -demoTour YES -screenshotTestament OT
+          sleep 72
+          kill -INT $REC
+          wait $REC || true
+          ls -la screenshots/demo.mp4
+          echo "::notice::Demo video $(du -h screenshots/demo.mp4 | cut -f1)"
+
       - name: Save screenshots to the "screenshots" branch
         run: |
           cp -R screenshots /tmp/shots
@@ -86,8 +103,8 @@ jobs:
           git checkout --orphan screenshots-tmp
           git rm -rq --cached .
           git clean -fdq -e build
-          cp /tmp/shots/*.png .
-          git add *.png
+          cp /tmp/shots/*.png /tmp/shots/*.mp4 . 2>/dev/null || cp /tmp/shots/*.png .
+          git add *.png *.mp4 2>/dev/null || git add *.png
           git commit -qm "App Store screenshots from ${GITHUB_SHA::7}"
           git push -f origin HEAD:screenshots
 

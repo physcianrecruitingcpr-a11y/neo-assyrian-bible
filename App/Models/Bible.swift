@@ -63,4 +63,5 @@ enum Route: Hashable {
     case book(String)
     case chapter(bookID: String, number: Int)
     case settings
+    case sources
 }

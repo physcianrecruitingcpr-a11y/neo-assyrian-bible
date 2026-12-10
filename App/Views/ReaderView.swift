@@ -15,12 +15,14 @@ struct ReaderView: View {
 
     var body: some View {
         if let book = store.book(bookID), let chapter = book.chapter(chapterNumber) {
+            ScrollViewReader { proxy in
             ScrollView {
                 LazyVStack(alignment: .leading, spacing: 0) {
                     LayerToggles(showAramaic: $showAramaic,
                                  showPronunciation: $showPronunciation,
                                  showEnglish: $showEnglish)
                         .padding(.bottom, 8)
+                        .id(0)
                     if !book.hasAramaic || chapter.verses.contains(where: { $0.aramaic == nil }) {
                         Label(book.hasAramaic ? "Some verses here don’t have Aramaic yet" : "Aramaic not yet available for this book",
                               systemImage: "info.circle")
@@ -30,10 +32,20 @@ struct ReaderView: View {
                     }
                     ForEach(chapter.verses) { verse in
                         VerseRow(verse: verse)
+                            .id(verse.number)
                         Divider()
                     }
                 }
                 .padding(.horizontal, 20)
+            }
+            #if DEBUG
+            .onReceive(NotificationCenter.default.publisher(for: DemoTour.scrollNotification)) { note in
+                guard let verse = note.object as? Int else { return }
+                withAnimation(.easeInOut(duration: 1.2)) {
+                    proxy.scrollTo(verse, anchor: .top)
+                }
+            }
+            #endif
             }
             .navigationTitle("\(book.nameEnglish) \(chapter.number)")
             .navigationBarTitleDisplayMode(.inline)

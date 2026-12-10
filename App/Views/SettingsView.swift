@@ -30,7 +30,7 @@ struct SettingsView: View {
                 }
             }
             Section("About") {
-                NavigationLink("Text sources and licences") { SourcesView() }
+                NavigationLink("Text sources and licences", value: Route.sources)
                 NavigationLink("How the pronunciation guide works") { PronunciationInfoView() }
             }
         }
